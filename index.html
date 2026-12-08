@@ -1,15 +1,49 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IT Manager V2 | Enterprise</title><link rel="stylesheet" href="style.css"></head><body>
-<div class="shell">
-<aside class="sidebar"><div class="brand"><div class="logo">IT</div><div><b>IT MANAGER</b><small>ENTERPRISE · V2.0</small></div></div>
-<div id="navigation"></div><div class="sidebottom">IT Management Portal<br><span>Enterprise light interface</span></div></aside>
-<main class="main"><header class="topbar"><div><div class="eyebrow">WORKSPACE / IT OPERATIONS</div><b id="crumb">Tổng quan</b></div><div class="profile"><div class="avatar">IT</div><div><b>IT Administrator</b><small>Quản trị hệ thống</small></div></div></header>
-<section class="content"><div class="pagehead"><div><h1 id="heading">Tổng quan điều hành IT</h1><p id="description">Theo dõi tài sản, dịch vụ, yêu cầu và lịch vận hành trên một màn hình.</p></div><div class="actions"><button class="btn" id="export">Xuất CSV</button><button class="btn primary" id="add">＋ Tạo mới</button></div></div>
-<div id="dashboard"></div><div class="panel"><div class="panelhead"><div><h2 id="tabletitle">Danh sách dữ liệu</h2><p id="count" class="muted"></p></div><div class="filters"><input id="search" placeholder="Tìm kiếm dữ liệu..."><select id="filter"><option value="">Tất cả trạng thái</option><option>Đang hoạt động</option><option>Đang xử lý</option><option>Hoàn thành</option><option>Chờ xử lý</option><option>Rủi ro</option><option>Ngưng sử dụng</option></select></div></div>
-<div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></div>
-<div class="footnote">Bản V2 chạy độc lập trên trình duyệt. Dữ liệu lưu trong LocalStorage của trình duyệt hiện tại; dùng chức năng sao lưu JSON để chuyển máy.</div>
-</section></main></div>
-<div class="overlay" id="overlay"><div class="modal"><div class="modalhead"><div><h2 id="modalTitle">Tạo bản ghi</h2><p class="muted">Nhập thông tin và lưu thay đổi</p></div><button class="close" id="close">×</button></div><form id="recordForm"><div id="fields" class="formgrid"></div><div class="modalfoot"><button type="button" class="btn" id="cancel">Hủy</button><button class="btn primary" type="submit">Lưu dữ liệu</button></div></form></div></div>
-<input type="file" id="importFile" accept=".json,application/json" hidden>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Manager | Quản lý tài sản IT</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">IT</div><div><b>IT MANAGER</b><small>Asset Management</small></div></div>
+ <div class="nav-label">TỔNG QUAN</div>
+ <nav class="nav">
+  <button class="active" data-tab="dashboard"><span class="ico">▦</span>Dashboard</button>
+ </nav>
+ <div class="nav-label">QUẢN LÝ THIẾT BỊ</div>
+ <nav class="nav">
+  <button data-tab="pcs"><span class="ico">▣</span>PC / Laptop</button>
+  <button data-tab="printers"><span class="ico">▤</span>Máy in</button>
+  <button data-tab="toners"><span class="ico">▧</span>Mực in & vật tư</button>
+  <button data-tab="network"><span class="ico">⌘</span>IP / MAC</button>
+ </nav>
+ <div class="nav-label">HỆ THỐNG</div>
+ <nav class="nav">
+  <button data-tab="maintenance"><span class="ico">⚙</span>Bảo trì / Sửa chữa</button>
+ </nav>
+ <div class="side-foot">IT Manager v1.0 · Dữ liệu lưu trên trình duyệt này</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Workspace &nbsp;›&nbsp; <b id="crumb">Dashboard</b></div><div class="user"><div class="avatar">IT</div><div><b>IT Administrator</b><span class="sub">Quản trị hệ thống</span></div></div></header>
+ <section class="content">
+  <div class="page-head"><div><h1 id="heading">Tổng quan hệ thống</h1><p id="description">Theo dõi tài sản, thiết bị và hạ tầng IT nội bộ.</p></div><div class="actions"><button class="btn" id="exportBtn">⇩ Xuất CSV</button><button class="btn primary" id="addBtn">＋ Thêm thiết bị</button></div></div>
+  <div id="stats" class="stats"></div>
+  <div class="panel">
+   <div class="panel-head"><h2 id="tableTitle">Danh sách thiết bị gần đây</h2><span class="sub" id="countLabel"></span></div>
+   <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tìm tên máy, người dùng, IP, MAC..."></div><select id="statusFilter"><option value="">Tất cả tình trạng</option><option>Đang sử dụng</option><option>Dự phòng</option><option>Đang sửa chữa</option><option>Ngưng sử dụng</option><option>Sắp hết</option></select></div>
+   <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+  <div class="footer-note">Lưu ý: Phiên bản HTML này lưu dữ liệu trong LocalStorage của trình duyệt và máy đang sử dụng. Hãy xuất CSV định kỳ để sao lưu.</div>
+ </section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Thêm thiết bị</h3><button class="x" id="closeModal">×</button></div><form id="itemForm"><div class="modal-body"><div class="form-grid" id="formFields"></div></div><div class="modal-foot"><button type="button" class="btn" id="cancelBtn">Hủy</button><button class="btn primary" type="submit">Lưu thông tin</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
