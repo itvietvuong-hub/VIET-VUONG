@@ -1,0 +1,45 @@
+IT MANAGER V2 – ENTERPRISE LIGHT
+================================
+
+BẢN GỬI KÈM
+- index.html, style.css, app.js: ứng dụng chạy trực tiếp trên Chrome/Edge.
+- IT_Manager_V2_Backup.json: tạo từ nút Sao lưu JSON trong ứng dụng.
+- Có thể giữ nguyên thư mục và mở index.html để sử dụng.
+
+NÂNG CẤP SO VỚI V1
+1. Giao diện Enterprise sáng, responsive cho desktop/tablet/mobile.
+2. Dashboard KPI và biểu đồ thanh khối lượng theo 17 phân hệ.
+3. 17 phân hệ: Dashboard; PC/Laptop; Máy in; Server & dịch vụ; Network IPAM;
+   Firewall & VPN; Email Management; Software & License; Helpdesk/Ticket;
+   Task & Project; Timeline & Calendar; Bảo trì/Sửa chữa; Kho vật tư;
+   Backup & Security; Nhân viên & Phòng ban; Nhà cung cấp & Hợp đồng;
+   Audit Log; Báo cáo.
+4. Mỗi phân hệ có tạo mới, sửa, xóa, tìm kiếm, lọc trạng thái.
+5. Xuất CSV theo phân hệ; sao lưu và phục hồi toàn bộ dữ liệu bằng JSON.
+6. Audit Log ghi nhận thao tác tạo/sửa/xóa.
+
+CÁCH SỬ DỤNG
+1. Giải nén IT_Manager_V2_Enterprise.zip.
+2. Mở IT_Manager_V2/index.html bằng Chrome hoặc Edge.
+3. Chọn phân hệ ở thanh điều hướng, nhấn Tạo mới để nhập dữ liệu.
+4. Dùng Sao lưu JSON định kỳ và lưu file backup ở nơi an toàn.
+
+LƯU Ý KIẾN TRÚC / BẢO MẬT
+Đây là bản V2 frontend chạy độc lập, tương thích cách dùng của bộ V1 gốc.
+Dữ liệu vẫn lưu trong LocalStorage trên đúng trình duyệt/máy đang mở ứng dụng.
+Bản này CHƯA có backend Django, PostgreSQL, đăng nhập thật, RBAC cưỡng chế
+phía máy chủ, đồng bộ đa người dùng, tích hợp Sophos/MDaemon/SNMP hay backup
+tự động. Audit Log là nhật ký trong dữ liệu trình duyệt, không phải log chống sửa.
+Không đưa dữ liệu nhạy cảm hoặc mật khẩu vào ứng dụng này. Muốn triển khai
+Enterprise multi-user cần bước backend/API, database, xác thực, phân quyền,
+HTTPS, backup server và kiểm thử bảo mật riêng.
+
+TIMELINE ĐỀ XUẤT CHO BẢN SERVER-BASED (ước lượng kế hoạch, chưa triển khai)
+- Tuần 1: chốt yêu cầu, mô hình dữ liệu, phân quyền và môi trường.
+- Tuần 2–3: backend/API, PostgreSQL, đăng nhập và RBAC.
+- Tuần 4–5: chuyển 17 phân hệ sang database, import dữ liệu và audit server.
+- Tuần 6: SLA, lịch định kỳ, thông báo email và báo cáo.
+- Tuần 7: kiểm thử, backup/restore, triển khai LAN và hướng dẫn vận hành.
+
+Dữ liệu mẫu V1 không tự động nhập vào V2 để tránh ghi đè/nhầm dữ liệu.
+Hãy nhập dữ liệu thật hoặc dùng chức năng phục hồi nếu có file backup tương thích.
