@@ -1,0 +1,23 @@
+IT MANAGER - BẢN HOÀN CHỈNH
+============================
+
+CÁCH CHẠY:
+1. Giải nén thư mục IT_Manager_Complete.
+2. Mở file index.html bằng Chrome hoặc Microsoft Edge.
+3. Không cần cài đặt thêm phần mềm, không cần chỉnh sửa code.
+
+CÁC CHỨC NĂNG:
+- Dashboard tổng quan.
+- Quản lý PC/Laptop.
+- Quản lý máy in.
+- Quản lý mực in và vật tư, theo dõi tồn kho tối thiểu.
+- Quản lý IP/MAC, VLAN, Gateway, DNS.
+- Quản lý bảo trì/sửa chữa.
+- Thêm, sửa, xóa, tìm kiếm và lọc dữ liệu.
+- Xuất danh sách từng phân hệ ra CSV để mở bằng Excel.
+
+LƯU Ý:
+- Dữ liệu được lưu trên trình duyệt và máy tính đang sử dụng (LocalStorage).
+- Không tự đồng bộ giữa nhiều máy tính/trình duyệt.
+- Nên xuất CSV định kỳ để sao lưu.
+- Có một số bản ghi mẫu để bạn xem cách nhập dữ liệu; có thể xóa hoặc sửa.
